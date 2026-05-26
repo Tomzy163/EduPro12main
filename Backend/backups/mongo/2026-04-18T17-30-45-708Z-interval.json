@@ -1,0 +1,416 @@
+{
+  "meta": {
+    "reason": "interval",
+    "timestamp": "2026-04-18T17:30:45.708Z",
+    "database": "prj001",
+    "host": "localhost"
+  },
+  "counts": {
+    "schools": 2,
+    "users": 8,
+    "courses": 5,
+    "timetables": 2,
+    "attendances": 0,
+    "results": 0,
+    "payments": 4,
+    "messages": 1,
+    "parentStudentLinks": 2
+  },
+  "data": {
+    "schools": [
+      {
+        "_id": "69e20acb42be74f1d7b495b4",
+        "name": "prince days school",
+        "normalizedName": "prince days school",
+        "schoolCode": "PWS-5EB6",
+        "aliases": [
+          "prince will school"
+        ],
+        "aliasesNormalized": [
+          "prince will school"
+        ],
+        "currentPlan": "trial",
+        "subscriptionStatus": "trial",
+        "subscriptionStartedAt": null,
+        "subscriptionEndsAt": null,
+        "subscribedAt": null,
+        "bankName": "Opay Bank",
+        "accountName": "Disu Ezekiel",
+        "accountNumber": "9163663404",
+        "paymentInstructions": "School Fee",
+        "trialStartedAt": "2026-04-17T10:26:19.831Z",
+        "trialEndsAt": "2026-05-17T10:26:19.831Z",
+        "createdAt": "2026-04-17T10:26:19.834Z",
+        "updatedAt": "2026-04-17T12:21:14.909Z",
+        "__v": 1
+      },
+      {
+        "_id": "69e33f9726b8a35ee3d8097a",
+        "name": "savage school",
+        "normalizedName": "savage school",
+        "schoolCode": "SS-1584",
+        "aliases": [],
+        "aliasesNormalized": [],
+        "currentPlan": "trial",
+        "subscriptionStatus": "trial",
+        "subscriptionStartedAt": null,
+        "subscriptionEndsAt": null,
+        "subscribedAt": null,
+        "bankName": "",
+        "accountName": "",
+        "accountNumber": "",
+        "paymentInstructions": "",
+        "trialStartedAt": "2026-04-18T08:23:51.673Z",
+        "trialEndsAt": "2026-05-18T08:23:51.673Z",
+        "createdAt": "2026-04-18T08:23:51.677Z",
+        "updatedAt": "2026-04-18T08:23:51.677Z",
+        "__v": 0
+      }
+    ],
+    "users": [
+      {
+        "_id": "69e20acc42be74f1d7b495b6",
+        "school": "69e20acb42be74f1d7b495b4",
+        "name": "excel",
+        "email": "disuezekiel@yahoo.com",
+        "phoneNumber": "09163663404",
+        "password": "$2b$10$gbqi5p3xefvBXimeYqIbpO/MyzH46TjNU9NfwDr7Gj92/uKSAUVxC",
+        "role": "admin",
+        "parents": [],
+        "courses": [],
+        "children": [],
+        "createdAt": "2026-04-17T10:26:20.192Z",
+        "updatedAt": "2026-04-17T17:44:50.944Z",
+        "__v": 0,
+        "resetToken": "2c03205357f91cfe458179cdfe0a58b189a03e8421f8eb5ae450336d78c33aeb",
+        "resetTokenExpire": "2026-04-17T17:59:50.943Z"
+      },
+      {
+        "_id": "69e20c7942be74f1d7b49647",
+        "school": "69e20acb42be74f1d7b495b4",
+        "name": "Main",
+        "email": "main@school.com",
+        "phoneNumber": "09153259898",
+        "password": "$2b$10$cW4X52q/8VoXQF3jAvNOr.LP.VAsOIf/UdhgUIn8AgwgQ0gQlmY8C",
+        "role": "student",
+        "parents": [
+          "69e20d3642be74f1d7b49683"
+        ],
+        "courses": [
+          "69e20d8042be74f1d7b496b3"
+        ],
+        "children": [],
+        "createdAt": "2026-04-17T10:33:29.764Z",
+        "updatedAt": "2026-04-17T11:50:23.328Z",
+        "__v": 1,
+        "parent": "69e20d3642be74f1d7b49683"
+      },
+      {
+        "_id": "69e20d3642be74f1d7b49683",
+        "school": "69e20acb42be74f1d7b495b4",
+        "name": "flex",
+        "email": "flex@school.com",
+        "phoneNumber": "09082667676",
+        "password": "$2b$10$NJv1bjx9qCoBwnypAbqDMekQ0l8GiOdYuskzozlhLGj84pHWPdCSq",
+        "role": "parent",
+        "parents": [],
+        "courses": [],
+        "children": [
+          "69e20dfa42be74f1d7b49767",
+          "69e20c7942be74f1d7b49647"
+        ],
+        "createdAt": "2026-04-17T10:36:38.886Z",
+        "updatedAt": "2026-04-17T11:50:23.325Z",
+        "__v": 0
+      },
+      {
+        "_id": "69e20ddb42be74f1d7b49744",
+        "school": "69e20acb42be74f1d7b495b4",
+        "name": "DIVINE",
+        "email": "ezekieldisu@gmail.com",
+        "phoneNumber": "09163663404",
+        "password": "$2b$10$TL4kz5eHKXR4V5Y2oFjdue5/OmCEq/fvT5W9wzbQDMWegPfM1H2PK",
+        "role": "teacher",
+        "parents": [],
+        "courses": [
+          "69e20d8042be74f1d7b496b3"
+        ],
+        "children": [],
+        "createdAt": "2026-04-17T10:39:23.448Z",
+        "updatedAt": "2026-04-17T11:46:47.496Z",
+        "__v": 1
+      },
+      {
+        "_id": "69e20dfa42be74f1d7b49767",
+        "school": "69e20acb42be74f1d7b495b4",
+        "name": "bale",
+        "email": "bale@school.com",
+        "phoneNumber": "09163663478",
+        "password": "$2b$10$bJ0tDAzf6mgw2kvsr1nKFuqlZ38jQRO5ANStJ8jYyNnO0lfkynhie",
+        "role": "student",
+        "parents": [
+          "69e20d3642be74f1d7b49683"
+        ],
+        "courses": [
+          "69e20d8042be74f1d7b496b3"
+        ],
+        "children": [],
+        "createdAt": "2026-04-17T10:39:54.659Z",
+        "updatedAt": "2026-04-17T11:50:23.311Z",
+        "__v": 1,
+        "parent": "69e20d3642be74f1d7b49683"
+      },
+      {
+        "_id": "69e26ea3a4603827f8cabd99",
+        "school": "69e20acb42be74f1d7b495b4",
+        "name": "deborah",
+        "email": "deborah@school.com",
+        "phoneNumber": "08160837726",
+        "password": "$2b$10$89II2Tnw.wjskFu8R4ABUOLlVUKpehANH6vWgTqEhw.gER0OqmtFi",
+        "role": "student",
+        "parents": [],
+        "courses": [],
+        "children": [],
+        "createdAt": "2026-04-17T17:32:19.468Z",
+        "updatedAt": "2026-04-17T17:32:19.468Z",
+        "__v": 0
+      },
+      {
+        "_id": "69e2702ea4603827f8cabe83",
+        "school": "69e20acb42be74f1d7b495b4",
+        "name": "Favour",
+        "email": "favour@school.com",
+        "phoneNumber": "09163663404",
+        "password": "$2b$10$SWu6KoRTFacpodXCDa885Of24P3jatCfXpdbqTk6XPZeeZOo5KieK",
+        "role": "teacher",
+        "parents": [],
+        "courses": [],
+        "children": [],
+        "createdAt": "2026-04-17T17:38:54.599Z",
+        "updatedAt": "2026-04-17T17:38:54.599Z",
+        "__v": 0
+      },
+      {
+        "_id": "69e33f9726b8a35ee3d8097c",
+        "school": "69e33f9726b8a35ee3d8097a",
+        "name": "excel",
+        "email": "tomzy001@yahoo.com",
+        "phoneNumber": "09163663404",
+        "password": "$2b$10$PvhX94Zu4Gmk.krVg63mieMTOtAdwZsPN2jp5R0d7k2Z0kj0NzyXm",
+        "role": "admin",
+        "parents": [],
+        "courses": [],
+        "children": [],
+        "createdAt": "2026-04-18T08:23:51.776Z",
+        "updatedAt": "2026-04-18T08:23:51.776Z",
+        "__v": 0
+      }
+    ],
+    "courses": [
+      {
+        "_id": "69d031b7f8962939d545220d",
+        "school": "69d03028f8962939d54521db",
+        "name": "English",
+        "students": [
+          "69d030fef8962939d5452203",
+          "69d030fef8962939d5452203",
+          "69d0c937aebf9bc359a53c89",
+          "69d030fef8962939d5452203"
+        ],
+        "term": "First Term",
+        "createdAt": "2026-04-03T21:31:35.214Z",
+        "updatedAt": "2026-04-07T22:00:15.379Z",
+        "__v": 4,
+        "teacher": "69d0d9c2923eb59965b8028a"
+      },
+      {
+        "_id": "69d0c97faebf9bc359a53ca2",
+        "school": "69d03028f8962939d54521db",
+        "name": "Biology",
+        "students": [
+          "69d030fef8962939d5452203",
+          "69d0c937aebf9bc359a53c89",
+          "69d030fef8962939d5452203"
+        ],
+        "term": "First Term",
+        "createdAt": "2026-04-04T08:19:11.100Z",
+        "updatedAt": "2026-04-07T21:59:59.729Z",
+        "__v": 3,
+        "teacher": "69d0c96caebf9bc359a53c96"
+      },
+      {
+        "_id": "69d0eabe923eb59965b80493",
+        "school": "69d03028f8962939d54521db",
+        "name": "Geography",
+        "students": [],
+        "term": "First Term",
+        "createdAt": "2026-04-04T10:41:02.372Z",
+        "updatedAt": "2026-04-04T10:41:02.372Z",
+        "__v": 0
+      },
+      {
+        "_id": "69d39bb3c1dbef789081d153",
+        "school": "69d03028f8962939d54521db",
+        "name": "Mathematics",
+        "students": [],
+        "term": "First Term",
+        "createdAt": "2026-04-06T11:40:35.567Z",
+        "updatedAt": "2026-04-06T11:40:35.567Z",
+        "__v": 0
+      },
+      {
+        "_id": "69e20d8042be74f1d7b496b3",
+        "school": "69e20acb42be74f1d7b495b4",
+        "name": "Mathematics",
+        "students": [
+          "69e20c7942be74f1d7b49647",
+          "69e20dfa42be74f1d7b49767"
+        ],
+        "term": "First Term",
+        "createdAt": "2026-04-17T10:37:52.875Z",
+        "updatedAt": "2026-04-17T11:46:58.237Z",
+        "__v": 2,
+        "teacher": "69e20ddb42be74f1d7b49744"
+      }
+    ],
+    "timetables": [
+      {
+        "_id": "69e21ec142be74f1d7b49b25",
+        "school": "69e20acb42be74f1d7b495b4",
+        "name": "new",
+        "course": "69e20d8042be74f1d7b496b3",
+        "teacher": "69e20ddb42be74f1d7b49744",
+        "student": null,
+        "audience": "teacher",
+        "day": "Monday",
+        "time": "08:00am-09:00am",
+        "location": "ss1",
+        "__v": 0,
+        "createdAt": "2026-04-17T11:51:29.377Z",
+        "updatedAt": "2026-04-17T11:51:29.377Z"
+      },
+      {
+        "_id": "69e21ec142be74f1d7b49b26",
+        "school": "69e20acb42be74f1d7b495b4",
+        "name": "new",
+        "course": "69e20d8042be74f1d7b496b3",
+        "teacher": null,
+        "student": "69e20c7942be74f1d7b49647",
+        "audience": "student",
+        "day": "Monday",
+        "time": "08:00am-09:00am",
+        "location": "ss1",
+        "__v": 0,
+        "createdAt": "2026-04-17T11:51:29.377Z",
+        "updatedAt": "2026-04-17T11:51:29.377Z"
+      }
+    ],
+    "attendances": [],
+    "results": [],
+    "payments": [
+      {
+        "_id": "69d0dbe7923eb59965b80323",
+        "school": "69d03028f8962939d54521db",
+        "user": "69d0d9ee923eb59965b80297",
+        "amount": 70000,
+        "receipt": "uploads\\receipts\\1775295463839-receipt=@receipt.png",
+        "status": "pending",
+        "createdAt": "2026-04-04T09:37:43.863Z",
+        "updatedAt": "2026-04-04T09:37:43.863Z",
+        "__v": 0
+      },
+      {
+        "_id": "69d0dc06923eb59965b8033e",
+        "school": "69d03028f8962939d54521db",
+        "user": "69d0d9ee923eb59965b80297",
+        "amount": 75000,
+        "receipt": "uploads\\receipts\\1775295493998-receipt=@receipt.png",
+        "status": "approved",
+        "createdAt": "2026-04-04T09:38:14.009Z",
+        "updatedAt": "2026-04-04T15:05:57.699Z",
+        "__v": 0
+      },
+      {
+        "_id": "69d0dc1b923eb59965b80342",
+        "school": "69d03028f8962939d54521db",
+        "user": "69d0d9ee923eb59965b80297",
+        "amount": 5000,
+        "receipt": "uploads\\receipts\\1775295515872-receipt=@receipt.png",
+        "status": "rejected",
+        "createdAt": "2026-04-04T09:38:35.880Z",
+        "updatedAt": "2026-04-04T15:05:55.941Z",
+        "__v": 0
+      },
+      {
+        "_id": "69e21b7e42be74f1d7b4990f",
+        "school": "69e20acb42be74f1d7b495b4",
+        "user": "69e20d3642be74f1d7b49683",
+        "amount": 150000,
+        "currency": "NGN",
+        "reference": null,
+        "receipt": "uploads\\receipts\\1776425854169-receipt=@receipt.png",
+        "gateway": "manual",
+        "gatewayStatus": "",
+        "type": "school_fee",
+        "plan": null,
+        "description": "School fee payment",
+        "status": "approved",
+        "confirmedAt": "2026-04-17T11:37:56.274Z",
+        "paidAt": null,
+        "customerEmail": "",
+        "channel": "",
+        "metadata": null,
+        "webhookEvent": "",
+        "activatedSubscription": false,
+        "activationSkipped": false,
+        "failureReason": "",
+        "createdAt": "2026-04-17T11:37:34.199Z",
+        "updatedAt": "2026-04-17T11:37:56.275Z",
+        "__v": 0
+      }
+    ],
+    "messages": [
+      {
+        "_id": "69e21def42be74f1d7b49a49",
+        "school": "69e20acb42be74f1d7b495b4",
+        "title": "school fee increment",
+        "content": "school fee increment from 75,000 to 150,000",
+        "sender": "69e20acc42be74f1d7b495b6",
+        "recipients": [
+          "69e20ddb42be74f1d7b49744",
+          "69e20bff42be74f1d7b49620",
+          "69e20c7942be74f1d7b49647",
+          "69e20dfa42be74f1d7b49767",
+          "69e20acc42be74f1d7b495b6",
+          "69e20d3642be74f1d7b49683"
+        ],
+        "roleTarget": "all",
+        "createdAt": "2026-04-17T11:47:59.060Z",
+        "updatedAt": "2026-04-17T11:47:59.060Z",
+        "__v": 0
+      }
+    ],
+    "parentStudentLinks": [
+      {
+        "_id": "69e21e7f42be74f1d7b49ad3",
+        "parent": "69e20d3642be74f1d7b49683",
+        "student": "69e20dfa42be74f1d7b49767",
+        "school": "69e20acb42be74f1d7b495b4",
+        "linkedBy": "69e20acc42be74f1d7b495b6",
+        "createdAt": "2026-04-17T11:50:23.320Z",
+        "updatedAt": "2026-04-17T11:50:23.320Z",
+        "__v": 0
+      },
+      {
+        "_id": "69e21e7f42be74f1d7b49ad8",
+        "parent": "69e20d3642be74f1d7b49683",
+        "student": "69e20c7942be74f1d7b49647",
+        "school": "69e20acb42be74f1d7b495b4",
+        "linkedBy": "69e20acc42be74f1d7b495b6",
+        "createdAt": "2026-04-17T11:50:23.338Z",
+        "updatedAt": "2026-04-17T11:50:23.338Z",
+        "__v": 0
+      }
+    ]
+  }
+}
