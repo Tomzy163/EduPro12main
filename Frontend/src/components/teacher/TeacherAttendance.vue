@@ -1,8 +1,5 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from "vue";
-import * as XLSX from "xlsx";
-import jsPDF from "jspdf";
-import autoTable from "jspdf-autotable";
 import {
   getAttendanceList,
   markAttendance,
@@ -78,24 +75,29 @@ const submit = async () => {
   }
 };
 
-const downloadAttendanceExcel = () => {
+const downloadAttendanceExcel = async () => {
   if (attendanceRows.value.length === 0) {
     alert("No attendance records are available to download.");
     return;
   }
 
+  const XLSX = await import("xlsx");
   const worksheet = XLSX.utils.json_to_sheet(attendanceRows.value);
   const workbook = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(workbook, worksheet, "Attendance");
   XLSX.writeFile(workbook, "teacher-attendance.xlsx");
 };
 
-const downloadAttendancePdf = () => {
+const downloadAttendancePdf = async () => {
   if (attendanceRows.value.length === 0) {
     alert("No attendance records are available to download.");
     return;
   }
 
+  const [{ default: jsPDF }, { default: autoTable }] = await Promise.all([
+    import("jspdf"),
+    import("jspdf-autotable"),
+  ]);
   const doc = new jsPDF();
   doc.setFontSize(16);
   doc.text("Attendance Report", 14, 18);

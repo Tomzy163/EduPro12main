@@ -80,7 +80,8 @@ export const FEATURE_LABELS = {
   maximum_platform_access: "maximum platform access",
 };
 
-const DAY_IN_MS = 24 * 60 * 60 * 1000;
+export const DAY_IN_MS = 24 * 60 * 60 * 1000;
+export const TRIAL_DURATION_DAYS = 30;
 const SUBSCRIPTION_DURATION_DAYS = 30;
 
 export const getPlanFeatures = (plan = "trial") => {
@@ -99,6 +100,15 @@ export const getPlanForFeature = (feature) => {
 export const hasPlanFeature = (plan = "trial", feature = "") =>
   getPlanFeatures(plan).includes(feature);
 
+export const buildTrialWindow = (startDate = new Date()) => {
+  const trialStartedAt = new Date(startDate);
+
+  return {
+    trialStartedAt,
+    trialEndsAt: new Date(trialStartedAt.getTime() + TRIAL_DURATION_DAYS * DAY_IN_MS),
+  };
+};
+
 const resolvePaidPlanExpiry = (school) => {
   if (school?.subscriptionEndsAt) {
     return school.subscriptionEndsAt;
@@ -116,7 +126,13 @@ const resolvePaidPlanExpiry = (school) => {
 
 export const getSubscriptionSnapshot = (school) => {
   const now = Date.now();
-  const trialEndsAt = school?.trialEndsAt ? new Date(school.trialEndsAt).getTime() : null;
+  const trialStartedAt = school?.trialStartedAt || school?.createdAt || null;
+  const inferredTrialEndsAt =
+    trialStartedAt && !school?.trialEndsAt
+      ? buildTrialWindow(trialStartedAt).trialEndsAt
+      : null;
+  const trialEndsAtDate = school?.trialEndsAt || inferredTrialEndsAt;
+  const trialEndsAt = trialEndsAtDate ? new Date(trialEndsAtDate).getTime() : null;
   const paidPlanEndsAt = resolvePaidPlanExpiry(school);
   const paidPlanEndsAtMs = paidPlanEndsAt ? new Date(paidPlanEndsAt).getTime() : null;
   const isTrialActive =
@@ -141,8 +157,8 @@ export const getSubscriptionSnapshot = (school) => {
   return {
     plan,
     status,
-    trialStartedAt: school?.trialStartedAt || null,
-    trialEndsAt: school?.trialEndsAt || null,
+    trialStartedAt,
+    trialEndsAt: trialEndsAtDate,
     subscribedAt: school?.subscribedAt || null,
     subscriptionStartedAt: school?.subscriptionStartedAt || null,
     subscriptionEndsAt: paidPlanEndsAt || null,

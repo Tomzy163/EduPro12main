@@ -4,7 +4,11 @@ import jwt from "jsonwebtoken";
 import crypto from "crypto";
 import School from "../models/School.js";
 import Payment from "../models/Payment.js";
-import { SUBSCRIPTION_PLANS, getSubscriptionSnapshot } from "../utils/subscription.js";
+import {
+  SUBSCRIPTION_PLANS,
+  buildTrialWindow,
+  getSubscriptionSnapshot,
+} from "../utils/subscription.js";
 import { isMailerConfigured, sendPasswordResetEmail } from "../utils/mailer.js";
 import { sendSms } from "../utils/sms.js";
 import {
@@ -92,6 +96,10 @@ const extractSubscriptionPaymentContext = (payload = {}) => {
 };
 
 const generateToken = (user) => {
+  if (!process.env.JWT_SECRET) {
+    throw new Error("JWT_SECRET is not configured.");
+  }
+
   return jwt.sign(
     {
       id: user._id,
@@ -141,6 +149,16 @@ export const register = async (req, res) => {
   try {
     const { name, email, phoneNumber, password, school: schoolName } = req.body;
     const trimmedSchoolName = String(schoolName || "").trim();
+    const normalizedEmail = String(email || "").trim().toLowerCase();
+    const normalizedName = String(name || "").trim();
+
+    if (!normalizedName || !normalizedEmail || !password) {
+      return res.status(400).json({ message: "Name, email, and password are required" });
+    }
+
+    if (password.length < 6) {
+      return res.status(400).json({ message: "Password must be at least 6 characters" });
+    }
 
     if (!trimmedSchoolName) {
       return res.status(400).json({ message: "School is required" });
@@ -158,16 +176,19 @@ export const register = async (req, res) => {
       });
     }
 
+    const trialWindow = buildTrialWindow(new Date());
+
     school = await School.create({
       name: trimmedSchoolName,
       schoolCode: await generateUniqueSchoolCode(trimmedSchoolName),
+      ...trialWindow,
     });
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const admin = await User.create({
-      name,
-      email: email.toLowerCase(),
+      name: normalizedName,
+      email: normalizedEmail,
       phoneNumber: normalizePhoneNumber(phoneNumber),
       password: hashedPassword,
       role: "admin",
@@ -250,9 +271,19 @@ export const loginUser = async (req, res) => {
 export const registerUser = async (req, res) => {
   try {
     const { name, email, phoneNumber, password, role } = req.body;
+    const normalizedEmail = String(email || "").trim().toLowerCase();
+    const normalizedName = String(name || "").trim();
+
+    if (!normalizedName || !normalizedEmail || !password || !role) {
+      return res.status(400).json({ message: "Name, email, password, and role are required" });
+    }
+
+    if (password.length < 6) {
+      return res.status(400).json({ message: "Password must be at least 6 characters" });
+    }
 
     const existing = await User.findOne({
-      email,
+      email: normalizedEmail,
       school: req.user.school._id,
     });
 
@@ -265,8 +296,8 @@ export const registerUser = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const user = await User.create({
-      name,
-      email,
+      name: normalizedName,
+      email: normalizedEmail,
       phoneNumber: normalizePhoneNumber(phoneNumber),
       password: hashedPassword,
       role,

@@ -1,8 +1,6 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import Chart from "chart.js/auto";
-import jsPDF from "jspdf";
-import autoTable from "jspdf-autotable";
 import Navbar from "@/components/Navbar.vue";
 import Notifications from "@/components/Notifications.vue";
 import ProfileManager from "@/components/ProfileManager.vue";
@@ -143,7 +141,11 @@ const fetchData = async () => {
   }
 };
 
-const downloadReportCard = () => {
+const downloadReportCard = async () => {
+  const [{ default: jsPDF }, { default: autoTable }] = await Promise.all([
+    import("jspdf"),
+    import("jspdf-autotable"),
+  ]);
   const doc = new jsPDF();
   const schoolName =
     school?.name || user?.school || "EduPro International School";

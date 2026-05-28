@@ -9,9 +9,24 @@ import {
 
 const syncExpiredTrial = async (school) => {
   const snapshot = getSubscriptionSnapshot(school);
+  let changed = false;
+
+  if (!school.trialStartedAt && snapshot.trialStartedAt) {
+    school.trialStartedAt = snapshot.trialStartedAt;
+    changed = true;
+  }
+
+  if (!school.trialEndsAt && snapshot.trialEndsAt) {
+    school.trialEndsAt = snapshot.trialEndsAt;
+    changed = true;
+  }
 
   if (snapshot.status === "expired" && school.subscriptionStatus !== "expired") {
     school.subscriptionStatus = "expired";
+    changed = true;
+  }
+
+  if (changed) {
     await school.save();
   }
 

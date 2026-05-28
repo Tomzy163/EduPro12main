@@ -1,18 +1,3 @@
-// import jwt from "jsonwebtoken";
-
-// export const protect = (req, res, next) => {
-//   const token = req.headers.authorization;
-
-//   if (!token) return res.status(401).json({ message: "No token" });
-
-//   try {
-//     const decoded = jwt.verify(token.split(" ")[1], process.env.JWT_SECRET);
-//     req.user = decoded;
-//     next();
-//   } catch {
-//     res.status(401).json({ message: "Invalid token" });
-//   }
-// };
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
 
@@ -28,8 +13,11 @@ export const protect = async (req, res, next) => {
       return res.status(401).json({ message: "No token, unauthorized" });
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    if (!process.env.JWT_SECRET) {
+      return res.status(500).json({ message: "JWT_SECRET is not configured" });
+    }
 
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
     const user = await User.findById(decoded.id)
       .select("-password")
       .populate("school");
@@ -38,11 +26,9 @@ export const protect = async (req, res, next) => {
       return res.status(401).json({ message: "User not found" });
     }
 
-    // ✅ FIX: attach user to request
     req.user = user;
-
     next();
-  } catch (error) {
+  } catch {
     return res.status(401).json({ message: "Not authorized" });
   }
 };

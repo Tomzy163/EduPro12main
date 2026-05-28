@@ -1,7 +1,5 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from "vue";
-import jsPDF from "jspdf";
-import autoTable from "jspdf-autotable";
 import API from "../../services/api";
 import { createPayment, getMyPayments } from "../../services/paymentService";
 import { getAttendance } from "../../services/attendanceService";
@@ -183,12 +181,16 @@ const handleAcademicUpdate = async () => {
   }
 };
 
-const downloadChildResult = () => {
+const downloadChildResult = async () => {
   if (!selectedChild.value || results.value.length === 0) {
     showStatus("Select a child with available results before downloading.", "danger");
     return;
   }
 
+  const [{ default: jsPDF }, { default: autoTable }] = await Promise.all([
+    import("jspdf"),
+    import("jspdf-autotable"),
+  ]);
   const doc = new jsPDF();
   const schoolName =
     school?.name || user?.school?.name || user?.school || "EduPro International School";

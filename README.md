@@ -90,12 +90,12 @@ The platform supports multiple roles such as Admin, Teacher, Student, and Parent
 ## Project Structure
 
 ```
-/backend
+/Backend
   /models
   /controllers
   /routes
   /middleware
-/frontend
+/Frontend
   /components
   /views
   /services
@@ -107,33 +107,28 @@ The platform supports multiple roles such as Admin, Teacher, Student, and Parent
 
 ### Backend
 
-1. Navigate to backend folder
+1. Navigate to `Backend`
 2. Install dependencies:
-   npm install
-3. Create a .env file and add:
-
-   * MONGO_URI
-   * JWT_SECRET
-   * PAYSTACK_SECRET_KEY
+   `npm install`
+3. Copy `Backend/.env.example` to `Backend/.env` and fill in `MONGO_URI`, `JWT_SECRET`, and any payment/email provider credentials.
 4. Start server:
-   npm run dev
+   `npm run dev`
 
 ### Frontend
 
-1. Navigate to frontend folder
+1. Navigate to `Frontend`
 2. Install dependencies:
-   npm install
+   `npm install`
 3. Start app:
-   npm run dev
+   `npm run dev`
+
+For production builds, run `npm run build` in `Frontend`. This first generates Tailwind CSS with the local Tailwind CLI, then runs type checking and Vite.
 
 ---
 
 ## Environment Variables
 
-* MONGO_URI=your_database_url
-* JWT_SECRET=your_secret_key
-* PAYSTACK_SECRET_KEY=your_paystack_secret
-* PAYSTACK_PUBLIC_KEY=your_paystack_public
+Backend variables live in `Backend/.env`; frontend variables live in `Frontend/.env`. Use the checked-in `.env.example` files as the source of truth. Never commit real secrets.
 
 ---
 

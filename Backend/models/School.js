@@ -23,8 +23,8 @@ const schoolSchema = new mongoose.Schema(
       enum: ["trial", "active", "expired"],
       default: "trial",
     },
-    trialStartedAt: { type: Date, default: Date.now },
-    trialEndsAt: { type: Date, default: () => new Date(Date.now() + 30 * 24 * 60 * 60 * 1000) },
+    trialStartedAt: { type: Date, default: null },
+    trialEndsAt: { type: Date, default: null },
     subscriptionStartedAt: { type: Date, default: null },
     subscriptionEndsAt: { type: Date, default: null },
     subscribedAt: { type: Date, default: null },
@@ -37,6 +37,17 @@ const schoolSchema = new mongoose.Schema(
 );
 
 schoolSchema.pre("validate", function syncSchoolIdentity() {
+  if (this.isNew) {
+    const trialStartedAt = this.trialStartedAt || this.createdAt || new Date();
+
+    this.currentPlan = "trial";
+    this.subscriptionStatus = "trial";
+    this.trialStartedAt = trialStartedAt;
+    this.trialEndsAt =
+      this.trialEndsAt ||
+      new Date(trialStartedAt.getTime() + 30 * 24 * 60 * 60 * 1000);
+  }
+
   this.name = String(this.name || "").trim().replace(/\s+/g, " ");
   this.normalizedName = normalizeSchoolName(this.name);
   this.schoolCode = normalizeSchoolCode(this.schoolCode);

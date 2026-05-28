@@ -1,7 +1,3 @@
-import jsPDF from "jspdf";
-import autoTable from "jspdf-autotable";
-import * as XLSX from "xlsx";
-
 const DAY_ORDER = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 const TIME_ORDER = [
@@ -36,7 +32,7 @@ const mapSlot = (slot) => ({
   Audience: slot.audience || "-",
 });
 
-export const exportTimetablePdf = ({
+export const exportTimetablePdf = async ({
   slots = [],
   schoolName = "EduPro School",
   title = "Timetable",
@@ -47,6 +43,10 @@ export const exportTimetablePdf = ({
     return false;
   }
 
+  const [{ default: jsPDF }, { default: autoTable }] = await Promise.all([
+    import("jspdf"),
+    import("jspdf-autotable"),
+  ]);
   const rows = sortTimetableSlots(slots).map(mapSlot);
   const doc = new jsPDF();
 
@@ -79,7 +79,7 @@ export const exportTimetablePdf = ({
   return true;
 };
 
-export const exportTimetableExcel = ({
+export const exportTimetableExcel = async ({
   slots = [],
   fileName = "timetable.xlsx",
   sheetName = "Timetable",
@@ -88,6 +88,7 @@ export const exportTimetableExcel = ({
     return false;
   }
 
+  const XLSX = await import("xlsx");
   const rows = sortTimetableSlots(slots).map(mapSlot);
   const workbook = XLSX.utils.book_new();
   const worksheet = XLSX.utils.json_to_sheet(rows);

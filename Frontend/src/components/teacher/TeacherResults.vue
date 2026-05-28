@@ -1,8 +1,5 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from "vue";
-import * as XLSX from "xlsx";
-import jsPDF from "jspdf";
-import autoTable from "jspdf-autotable";
 import {
   getTeacherResults,
   updateResult,
@@ -58,7 +55,8 @@ const remove = async (id) => {
   await fetchResults();
 };
 
-const downloadSingleResult = (result) => {
+const downloadSingleResult = async (result) => {
+  const { default: jsPDF } = await import("jspdf");
   const doc = new jsPDF();
   doc.setFontSize(18);
   doc.text("Student Result Slip", 14, 18);
@@ -71,12 +69,16 @@ const downloadSingleResult = (result) => {
   doc.save(`${(result.student?.name || "student").replace(/\s+/g, "-").toLowerCase()}-result.pdf`);
 };
 
-const downloadGroupedResultsPdf = () => {
+const downloadGroupedResultsPdf = async () => {
   if (filteredResults.value.length === 0) {
     alert("No result records are available for the current filter.");
     return;
   }
 
+  const [{ default: jsPDF }, { default: autoTable }] = await Promise.all([
+    import("jspdf"),
+    import("jspdf-autotable"),
+  ]);
   const doc = new jsPDF();
   doc.setFontSize(18);
   doc.text("Class Result Report", 14, 18);
@@ -96,12 +98,13 @@ const downloadGroupedResultsPdf = () => {
   doc.save("group-results.pdf");
 };
 
-const downloadGroupedResultsExcel = () => {
+const downloadGroupedResultsExcel = async () => {
   if (filteredResults.value.length === 0) {
     alert("No result records are available for the current filter.");
     return;
   }
 
+  const XLSX = await import("xlsx");
   const worksheet = XLSX.utils.json_to_sheet(
     filteredResults.value.map((result) => ({
       Student: result.student?.name || "Student",
